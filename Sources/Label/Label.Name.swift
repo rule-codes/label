@@ -1,4 +1,4 @@
-public import Slug
+internal import Slug
 
 extension Label {
     /// A label's name as someone typed it: one line of printable text, its runs of white space made one space, at
