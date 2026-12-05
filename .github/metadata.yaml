@@ -1,0 +1,10 @@
+description: "A label for Swift: a short name that groups things, found by its folded name and addressed by a slug."
+homepage: "https://rule.codes"
+topics:
+  - label
+  - swift
+  - text
+  - tag
+readme:
+  family: E
+layer: compositions
