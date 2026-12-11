@@ -1,6 +1,7 @@
 public import Slug
 
-@frozen public struct Label: Sendable, Hashable {
+// UNFROZEN: a record whose fields are still being designed
+public struct Label: Sendable, Hashable {
     public let id: Slug
     public let name: String
     public let about: String
