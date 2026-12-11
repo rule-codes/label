@@ -8,9 +8,10 @@ import Testing
         #expect(name.description == "Crème Brûlée")
         #expect(name.key == Slug.Fold("creme brulee").description)
         #expect(Label.Name("CREME BRULEE")?.key == name.key)
+        #expect(Label.Name("Rent\n\tdue")?.description == "Rent due")
     }
 
-    @Test(arguments: ["", "   ", "a<b", "a>b", "a,b", "tab\u{0}", "zero\u{200B}width", String(repeating: "x", count: 31)])
+    @Test(arguments: ["", "   ", "a<b", "a>b", "a,b", "tab\u{0}", "zero\u{200B}width", "lost\u{FFFD}", String(repeating: "x", count: 31)])
     func `a name refuses empty, markup, commas, control and format characters, and length`(typed: String) {
         #expect(Label.Name(typed) == nil)
     }
