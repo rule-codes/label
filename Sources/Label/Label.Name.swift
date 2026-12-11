@@ -1,9 +1,7 @@
 internal import Slug
 
 extension Label {
-    /// A label's name as someone typed it: one line of printable text, its runs of white space made one space, at
-    /// most `longest` characters, without `<`, `>` or `,`. Two names are the same label when their keys are equal.
-    public struct Name: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Name: Sendable, Hashable, CustomStringConvertible {
         public let description: String
         public let key: String
 
