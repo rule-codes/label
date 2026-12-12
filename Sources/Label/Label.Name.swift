@@ -6,7 +6,19 @@ extension Label {
         public let key: String
 
         public init?(_ typed: some StringProtocol) {
-            let text = typed.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            var text = ""
+            var gap = false
+            for character in typed {
+                if character.isWhitespace {
+                    gap = !text.isEmpty
+                    continue
+                }
+                if gap {
+                    text.append(" ")
+                    gap = false
+                }
+                text.append(character)
+            }
             guard (1...Self.longest).contains(text.count), Self.printable(text),
                 !text.contains(where: { $0 == "<" || $0 == ">" || $0 == "," })
             else { return nil }
