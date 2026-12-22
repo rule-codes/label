@@ -26,6 +26,11 @@ import Testing
         #expect([Label.Name](listed: "Rent, a<b") == nil)
     }
 
+    @Test func `distinct names keep the first of each key, in order`() throws {
+        let names = [try #require(Label.Name("Rent")), try #require(Label.Name("Huur")), try #require(Label.Name("RENT"))]
+        #expect([Label.Name](distinct: names).map(\.description) == ["Rent", "Huur"])
+    }
+
     @Test func `a label is its slug, its name, what it groups and other words`() throws {
         let name = try #require(Label.Name("Rent"))
         let label = Label(id: try #require(Slug("rent")), name: name, about: "Renting a home", words: ["lease"])

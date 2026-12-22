@@ -27,6 +27,14 @@
         }
 
         @Test
+        func `Array.init(distinct:)`() {
+            let names = [Self.swift!, Self.rust!, Self.swift!]
+            Self.record("Array.init(distinct:)", expected: 1) {
+                Benchmark.consume([Label.Name](distinct: names))
+            }
+        }
+
+        @Test
         func `Array.init(listed:)`() {
             Self.record("Array.init(listed:)", expected: 1) {
                 Benchmark.consume([Label.Name](listed: "Swift, Rust"))

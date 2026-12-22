@@ -1,4 +1,12 @@
 extension Array where Element == Label.Name {
+    public init(distinct names: some Sequence<Label.Name>) {
+        self.init()
+        reserveCapacity(names.underestimatedCount)
+        for name in names {
+            append(distinct: name)
+        }
+    }
+
     public init?(listed typed: some StringProtocol) {
         self.init()
         reserveCapacity(typed.count { $0 == "," } + 1)
