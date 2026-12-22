@@ -1,13 +1,4 @@
 extension Array where Element == Label.Name {
-    @inlinable
-    public init(distinct names: some Sequence<Label.Name>) {
-        self.init()
-        reserveCapacity(names.underestimatedCount)
-        for name in names {
-            append(distinct: name)
-        }
-    }
-
     public init?(listed typed: some StringProtocol) {
         self.init()
         reserveCapacity(typed.count { $0 == "," } + 1)
@@ -24,8 +15,7 @@ extension Array where Element == Label.Name {
         }
     }
 
-    @usableFromInline
-    mutating func append(distinct name: Label.Name) {
+    private mutating func append(distinct name: Label.Name) {
         guard !contains(where: { $0.key == name.key }) else { return }
         append(name)
     }

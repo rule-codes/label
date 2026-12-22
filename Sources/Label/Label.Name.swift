@@ -1,7 +1,7 @@
 internal import Slug
 
 extension Label {
-    @frozen public struct Name: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Name: Hashable, CustomStringConvertible {
         public let description: String
         public let key: String
 
