@@ -27,7 +27,8 @@ import Testing
     }
 
     @Test func `a label is its slug, its name, what it groups and other words`() throws {
-        let label = Label(id: try #require(Slug("rent")), name: "Rent", about: "Renting a home", words: ["lease"])
-        #expect(label.id.description == "rent" && label.words == ["lease"])
+        let name = try #require(Label.Name("Rent"))
+        let label = Label(id: try #require(Slug("rent")), name: name, about: "Renting a home", words: ["lease"])
+        #expect(label.id.description == "rent" && label.name == name && label.words == ["lease"])
     }
 }

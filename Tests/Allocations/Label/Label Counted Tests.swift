@@ -13,8 +13,9 @@
         func `Label.init(id:name:about:words:)`() {
             let id = Self.slug ?? Slug(label: "swift", fallback: Slug(label: "label", fallback: Self.slug!))
             let words = ["swift"]
+            let name = Self.swift!
             Self.record("Label.init(id:name:about:words:)", expected: 0) {
-                Benchmark.consume(Label(id: id, name: "Swift", about: "Code", words: words))
+                Benchmark.consume(Label(id: id, name: name, about: "Code", words: words))
             }
         }
 
