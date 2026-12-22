@@ -4,6 +4,13 @@ A label for Swift: a short name that groups things, found by its folded name and
 
 Class: composition.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/label", branch: "main")`
+- `.product(name: "Label", package: "label")`
+
 ## Products
 
 - `Label` (library)
