@@ -11,16 +11,14 @@ extension Array where Element == Label.Name {
     public init?(listed typed: some StringProtocol) {
         self.init()
         reserveCapacity(typed.count { $0 == "," } + 1)
-        var start = typed.startIndex
-        while true {
-            let end = typed[start...].firstIndex(of: ",") ?? typed.endIndex
-            let part = typed[start..<end]
+        var rest = typed[...]
+        while !rest.isEmpty {
+            let part = rest.prefix { $0 != "," }
             if !part.allSatisfy(\.isWhitespace) {
                 guard let name = Label.Name(part) else { return nil }
                 append(distinct: name)
             }
-            guard end < typed.endIndex else { break }
-            start = typed.index(after: end)
+            rest = rest.suffix(from: part.endIndex).dropFirst()
         }
     }
 

@@ -19,7 +19,7 @@ extension Label {
                 }
                 text.append(character)
             }
-            guard (1...Self.longest).contains(text.count), Self.printable(text),
+            guard !text.isEmpty, text.count <= Self.longest, Self.printable(text),
                 !text.contains(where: { $0 == "<" || $0 == ">" || $0 == "," })
             else { return nil }
             description = text

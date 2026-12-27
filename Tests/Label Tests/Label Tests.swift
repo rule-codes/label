@@ -26,6 +26,16 @@ import Testing
         #expect([Label.Name](listed: "Rent, a<b") == nil)
     }
 
+    @Test(arguments: ["", " ", ",", ",, ,"])
+    func `a list of nothing but commas and space holds no name`(typed: String) {
+        #expect([Label.Name](listed: typed)?.isEmpty == true)
+    }
+
+    @Test(arguments: [",Rent,Huur", "Rent,Huur,", "Rent,,Huur"])
+    func `a comma at either end or doubled adds no name`(typed: String) {
+        #expect([Label.Name](listed: typed)?.map(\.description) == ["Rent", "Huur"])
+    }
+
     @Test func `distinct names keep the first of each key, in order`() throws {
         let names = [try #require(Label.Name("Rent")), try #require(Label.Name("Huur")), try #require(Label.Name("RENT"))]
         #expect([Label.Name](distinct: names).map(\.description) == ["Rent", "Huur"])
