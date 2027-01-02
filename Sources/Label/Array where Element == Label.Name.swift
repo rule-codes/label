@@ -14,7 +14,7 @@ extension Array where Element == Label.Name {
         var rest = typed[...]
         while !rest.isEmpty {
             let part = rest.prefix { $0 != "," }
-            if !part.allSatisfy(\.isWhitespace) {
+            if !part.allSatisfy({ $0.isWhitespace }) {
                 guard let name = Label.Name(part) else { return nil }
                 append(distinct: name)
             }
